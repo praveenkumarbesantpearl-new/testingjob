@@ -2,12 +2,17 @@ pipeline{
     agent any
     stages{
         stage("test"){
+            when{
+                changeset "praveen"
+            }
             steps{
                 sh("uptime")
-                sh("uname -r")
             }
         }
         stage("dev"){
+            when{
+                changeset "praveen"
+            }
             steps{
                 sh("uname")
             }
