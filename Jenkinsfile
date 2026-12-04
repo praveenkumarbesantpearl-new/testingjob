@@ -4,6 +4,7 @@ pipeline{
         stage("test"){
             steps{
                 sh("uptime")
+                sh("uname -r")
             }
         }
         stage("dev"){
