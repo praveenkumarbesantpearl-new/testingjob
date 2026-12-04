@@ -3,10 +3,13 @@ pipeline{
     stages{
         stage("test"){
             when{
-                changeset "praveen"
+                not {
+                   changeset "praveen"
+                }    
             }
             steps{
                 sh("uptime")
+                error("stop build")
             }
         }
         stage("dev"){
