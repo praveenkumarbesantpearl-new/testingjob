@@ -24,6 +24,7 @@ pipeline{
         success{
             echo "it wil only during sucess"
             sh("free")
+            sh("git diff HEAD~1 HEAD")
         }
     }
     
