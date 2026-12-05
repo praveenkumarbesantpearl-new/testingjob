@@ -4,7 +4,7 @@ pipeline{
         stage("test"){
             steps{
                 echo "its testing stage"
-                sh("uptim")
+                sh("uptime")
             }
         }
         stage("dev"){
