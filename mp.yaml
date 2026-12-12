@@ -2,7 +2,7 @@
  - hosts: localhost
    become: yes
    tasks:
-      - name: installing the apaches
+      - name: installing the apachestttt
         yum:
          name: httpd
          state: present
