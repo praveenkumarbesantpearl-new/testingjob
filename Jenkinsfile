@@ -24,10 +24,10 @@ pipeline{
                 changeset "mp.yaml"
             }
             steps{
-                
                  sh("cp $WORKSPACE/mp.yaml /tmp")
                  sh ("ansible localhost -m shell -a 'uptime'")
                  sh("ansible-playbook /tmp/mp.yaml")
+            }    
         }
     }
 }
