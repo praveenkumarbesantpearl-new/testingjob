@@ -1,0 +1,66 @@
+---
+ - hosts: localhost
+   become: yes
+   tasks:
+      - name: installing the apache
+        yum:
+         name: httpd
+         state: present
+        register: packa_insta
+
+      - name: checking the package installed
+        set_fact:
+            insta: "{{ packa_insta['rc'] }}"
+
+      - name: verifying the package is installed
+        debug:
+          msg: "Package is isnatlled"
+        when:
+          - insta|int == 0
+
+      - name: starting the service 
+        service:
+           name: httpd
+           state: started
+        when:
+          - insta|int == 0
+
+
+      - name: verifying the service is running
+        shell:
+           "service httpd status"
+        register: sestatus
+
+      - name: checking the service  status
+        set_fact:
+            sest: "{{ sestatus['rc'] }}"    
+
+      - name: checking the service status
+        debug:
+          msg: "service httpd is running"
+        when:
+          - sest|int == 0
+
+      - name: checking the file existss
+        stat:
+          path: /var/www/html/index.html
+        register: file_exsists
+
+      - name: checking the file exsists
+        set_fact:
+          conf: "{{ file_exsists['stat']['exists'] }}"    
+
+
+      - name: confirming file exists
+        debug:
+          msg: "File index.html exsists"
+        when:
+          - conf == true 
+      - name: confirmin websire working
+        shell:
+          "curl http://localhost:80"
+        register: cont
+
+      - name: displayigcontet
+        debug:
+          msg: "{{ cont }}"
