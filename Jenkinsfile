@@ -19,10 +19,15 @@ pipeline{
                 sh("sudo pip3 install ansible")
             }
         }
-        stage("prid"){
-            sh("cp WORKSPACE/mp.yaml /tmp")
-            sh ("ansible localhost -m shell -a 'uptime'")
-            sh("ansible-playbook /tmp/mp.yaml")
+        stage("prd"){
+            when{
+                changeset "mp.yaml"
+            }
+            steps{
+                
+                 sh("cp $WORKSPACE/mp.yaml /tmp")
+                 sh ("ansible localhost -m shell -a 'uptime'")
+                 sh("ansible-playbook /tmp/mp.yaml")
         }
     }
 }
