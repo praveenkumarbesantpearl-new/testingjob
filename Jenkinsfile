@@ -7,7 +7,7 @@ pipeline{
             }
             steps{
                 echo "Installing pip in stage1"
-                sh("yum install python3-pip* -y")
+                sh("sudo yum install python3-pip* -y")
             }
         }
         stage("dev"){
@@ -16,7 +16,7 @@ pipeline{
             }
             steps{
                 echo "Coforing pip is installed"
-                sh("pip --version")
+                sh("sudo pip --version")
             }
         }
         stage("prd"){
@@ -25,8 +25,8 @@ pipeline{
             }
             steps{
                 echo "Now we are installing ansible"
-                sh("pip3 install ansible")
-                sh("ansible --version")
+                sh("sudo pip3 install ansible")
+                sh("sudo ansible --version")
             }
         }
         stage("final stage"){
@@ -34,8 +34,8 @@ pipeline{
                 changeset "website.yaml"
             }
             steps{
-                sh("cp $WORKSPACE/website.yaml /tmp")
-                sh ("ansible-playbook /tmp/website.yaml")
+                sh("sudo cp $WORKSPACE/website.yaml /tmp")
+                sh ("sudo ansible-playbook /tmp/website.yaml")
             }
         }
         
