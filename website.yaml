@@ -1,0 +1,76 @@
+---
+ - hosts: localhost
+   become: yes
+   tasks:
+     - name: Installing the package
+       yum:
+         name: httpd
+         state: present
+       register: insta_st
+
+
+     - name: displaying insta variable
+       set_fact:
+           inst_conf: "{{ insta_st['rc'] }}"   
+
+
+     - name: confirming package is installed
+       debug:
+         msg: "Package httpd or apache instaleld"
+       when:
+         - inst_conf|int == 0     
+  
+
+     - name: Starti e httpd service
+       service:
+          name: httpd
+          state: started
+       when:
+        - inst_conf|int  == 0
+
+
+     - name: checking service is runnibg or not
+       shell:
+          "service httpd status"
+       register: sestatus
+
+
+     - name: capturing the ervice status
+       set_fact:
+         se_conf: "{{ sestatus['rc'] }}"     
+
+     - name: service is runnin
+       debug:
+         msg: "service httpd is running"
+       when:
+         - se_conf|int  == 0    
+
+     - name: creatg html file
+       lineinfile:
+           path: /var/www/html/index.html
+           line: "FINAL TESTIG"
+           create: yes
+
+     - name: confirmg index file exists or not
+       stat:
+         path: /var/www/html/index.html
+       register: file_deta
+
+     - name: coonfirming file index.html exsists
+       debug:
+          msg: "{{ file_deta['stat']['exists'] }}"     
+
+     - name: cofirming file exsists
+       debug:
+         msg: "/var/www/html/index.html file exsists"
+       when:
+         - file_deta['stat']['exists'] == true
+
+     - name: cofrming wheiste is workig or nt
+       uri:
+        url: "http://localhost:80"
+       register: webret
+
+     - name: verofyying  webiste working or no
+       debug:
+         msg: "{{ webret }}" 
