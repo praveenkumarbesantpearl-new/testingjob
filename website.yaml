@@ -2,7 +2,7 @@
  - hosts: localhost
    become: yes
    tasks:
-     - name: Installing the packagesssssssssssssssss
+     - name: Installing the packagessssssssssss
        yum:
          name: httpd
          state: present
